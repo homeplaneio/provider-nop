@@ -1,0 +1,9 @@
+# Standalone install without the homeplane Integration API — for
+# development. The simulated fleet needs no network: no hostNetwork, no
+# ports, no credentials.
+apiVersion: pkg.crossplane.io/v1
+kind: Provider
+metadata:
+  name: provider-nop
+spec:
+  package: ghcr.io/homeplaneio/provider-nop:v1.0.0

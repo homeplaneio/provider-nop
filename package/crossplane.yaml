@@ -1,0 +1,22 @@
+apiVersion: meta.pkg.crossplane.io/v1alpha1
+kind: Provider
+metadata:
+  name: provider-nop
+  annotations:
+    meta.crossplane.io/maintainer: Homeplane Maintainers
+    meta.crossplane.io/source: github.com/homeplane-io/provider-nop
+    meta.crossplane.io/license: Apache-2.0
+    meta.crossplane.io/description: |
+      Crossplane provider simulating every homeplane device kind with no
+      hardware, in the spirit of crossplane-contrib/provider-nop. The
+      fleet is seeded from the ClusterProviderConfig (plus an optional
+      one-device-per-kind default), published as DRA ResourceSlices, and
+      reconciled by echo semantics: desired writes land in status, a
+      switch/light timerSeconds arms a real revert-to-off countdown, and
+      tests inject events (motion, button presses, sensor values,
+      reachability) through ConfigMaps labeled nop.homeplane.io/device.
+      Built for end-to-end testing of the platform and the rules engine:
+      no network, no credentials, no hostNetwork.
+spec:
+  capabilities:
+    - safe-start
