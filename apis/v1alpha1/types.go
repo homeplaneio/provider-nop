@@ -66,9 +66,7 @@ type ProviderConfigSpec struct {
 
 	// AllKindsFleet additionally seeds one default device per contract
 	// kind, addressed nop-<kind>-1. Defaults to true when Devices is
-	// empty, so an empty config still exercises every kind. Simulated
-	// countdowns (the switch/light timerSeconds revert) always tick at
-	// one-second resolution.
+	// empty, so an empty config still exercises every kind.
 	// +optional
 	AllKindsFleet *bool `json:"allKindsFleet,omitempty"`
 }
