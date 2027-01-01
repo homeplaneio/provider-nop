@@ -1,0 +1,20 @@
+# Event/state injection: a ConfigMap labeled with the device address
+# drives the simulated device. `kubectl patch` (or `kubectl apply` with
+# changed values) injects motion, button events, sensor values and
+# reachability — see internal/injection for the full key reference.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nop-einfahrt
+  namespace: default
+  labels:
+    nop.homeplane.io/device: einfahrt
+data:
+  # The motion sensor's live level; lastMotionSeq bumps only on the
+  # false -> true transition, so re-applies cannot double-fire rules.
+  motion: "true"
+  # Flat contract status fields, merged verbatim.
+  state: '{"battery": 93}'
+  # reachable: "false"                  # flips the Reachable condition
+  # event: "short:1:any-unique-nonce"   # queues one button event (button kinds)
+  # press: "any-unique-nonce"           # queues one doorbell press (camera kinds)

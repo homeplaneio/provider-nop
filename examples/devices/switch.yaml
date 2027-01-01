@@ -1,0 +1,17 @@
+# A simulated switch, standalone (for development). The external-name is
+# the device's address from the fleet. On the homeplane platform this MR
+# is composed from a Switch XR via the device claim instead.
+apiVersion: nop.homeplane.io/v1alpha1
+kind: Switch
+metadata:
+  name: hoflicht
+  namespace: default
+  annotations:
+    crossplane.io/external-name: hoflicht
+spec:
+  forProvider:
+    power: true
+    timerSeconds: 60
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: nop

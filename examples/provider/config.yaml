@@ -1,0 +1,20 @@
+# The whole configuration is the simulated fleet. An empty spec (or
+# allKindsFleet: true) seeds one default device per contract kind,
+# addressed nop-<kind>-1; explicit devices model concrete test scenarios.
+apiVersion: nop.homeplane.io/v1alpha1
+kind: ClusterProviderConfig
+metadata:
+  name: nop
+spec:
+  allKindsFleet: true
+  devices:
+    - kind: switch
+      address: hoflicht
+      name: Hoflicht
+      room: yard
+      state: { power: false }
+    - kind: motionsensor
+      address: einfahrt
+      name: Einfahrt
+      room: yard
+      state: { motion: false }
